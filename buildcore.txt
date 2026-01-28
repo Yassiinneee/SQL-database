@@ -1,0 +1,174 @@
+1. Identify Entities and Attributes
+Here are the core entities and their attributes:
+Entities:
+
+
+Customer
+
+customer_id (PK)
+name
+email
+phone
+tax_id
+registration_date
+
+
+Address
+
+address_id (PK)
+customer_id (FK)
+street
+city
+state
+postal_code
+country
+
+
+Product
+
+product_id (PK)
+name
+description
+category_id (FK)
+
+
+Product_Category
+
+category_id (PK)
+name
+description
+
+
+Product_Price
+
+price_id (PK)
+product_id (FK)
+price
+valid_from
+valid_to
+
+
+Order
+
+order_id (PK)
+customer_id (FK)
+order_date
+status (CREATED, PAID, SHIPPED, CANCELLED)
+total_amount
+
+
+Order_Item
+
+order_item_id (PK)
+order_id (FK)
+product_id (FK)
+quantity
+unit_price
+
+
+Payment
+
+payment_id (PK)
+order_id (FK)
+amount
+payment_date
+payment_method
+
+
+Invoice
+
+invoice_id (PK)
+subscription_id (FK)
+customer_id (FK)
+issue_date
+due_date
+total_amount
+status (PAID, UNPAID, PARTIALLY_PAID)
+
+
+Subscription
+
+subscription_id (PK)
+customer_id (FK)
+plan_id (FK)
+start_date
+end_date
+status (ACTIVE, CANCELLED)
+
+
+Subscription_Plan
+
+plan_id (PK)
+name
+description
+monthly_fee
+
+
+Warehouse
+
+warehouse_id (PK)
+name
+location
+
+
+Inventory
+
+inventory_id (PK)
+product_id (FK)
+warehouse_id (FK)
+quantity
+reorder_point
+
+
+Shipment
+
+shipment_id (PK)
+order_id (FK)
+warehouse_id (FK)
+shipment_date
+status (PENDING, SHIPPED, DELIVERED)
+
+
+Shipment_Item
+
+shipment_item_id (PK)
+shipment_id (FK)
+product_id (FK)
+quantity
+
+
+Audit_Log
+
+log_id (PK)
+entity_type (e.g., Order, Payment)
+entity_id (e.g., order_id)
+action (CREATE, UPDATE, DELETE)
+old_value
+new_value
+timestamp
+user_id
+
+
+2. Relationships and Cardinalities
+
+Customer → Address: One-to-Many (1:N)
+Customer → Order: One-to-Many (1:N)
+Customer → Subscription: One-to-Many (1:N)
+Order → Order_Item: One-to-Many (1:N)
+Order → Payment: One-to-Many (1:N)
+Order → Shipment: One-to-Many (1:N)
+Shipment → Shipment_Item: One-to-Many (1:N)
+Product → Product_Category: Many-to-One (N:1)
+Product → Product_Price: One-to-Many (1:N)
+Product → Inventory: One-to-Many (1:N)
+Warehouse → Inventory: One-to-Many (1:N)
+Subscription → Invoice: One-to-Many (1:N)
+
+3. Assumptions
+
+An order can be shipped in multiple packages (e.g., partial shipments).
+A product can belong to only one category.
+Prices are valid for a specific time range (e.g., promotions).
+Inventory is tracked per warehouse.
+Subscriptions are billed monthly, and invoices are generated automatically.
+Audit logs track all changes to critical entities (e.g., orders, payments).
